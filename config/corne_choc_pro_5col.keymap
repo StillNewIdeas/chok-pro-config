@@ -142,7 +142,7 @@
   &backword_forwardtick  &kp DE_PERCENT        &kp DE_HASH                    &kp DE_MINUS               &kp DE_LEFT_BRACE        &rgb_ug RGB_TOG  &bt BT_CLR  &kp DE_CARET      &kp DE_LESS_THAN     &dollar_euro     &kp DE_GREATER_THAN  &walrus
   &kp DE_AMPERSAND       &mt LEFT_ALT DE_EXCL  &mt LEFT_GUI DE_DOUBLE_QUOTES  &mt LEFT_CONTROL DE_UNDER  &kp DE_LEFT_PARENTHESIS  &studio_unlock   &to 0       &kp DE_SLASH      &kp LEFT             &kp DOWN         &kp UP               &kp RIGHT
   &kp DE_PIPE            &kp DE_TILDE          &kp DE_AT                      &kp DE_EQUAL               &kp DE_LEFT_BRACKET                                   &kp DE_BACKSLASH  &kp DE_SINGLE_QUOTE  &kp DE_U_UMLAUT  &kp DE_A_UMLAUT      &kp DE_O_UMLAUT
-                                               &none                          &kp LEFT_SHIFT             &lt 2 SPACE                                           &kp SPACE         &none                &none
+                                               &none                          &kp LEFT_SHIFT             &lt 2 RET                                             &kp SPACE         &none                &none
             >;
         };
 
