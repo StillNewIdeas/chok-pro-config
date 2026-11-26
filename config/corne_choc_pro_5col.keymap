@@ -58,7 +58,7 @@
             #binding-cells = <0>;
             bindings = <&kp DE_DOLLAR>, <&kp DE_EURO>;
 
-            tapping-term-ms = <170>;
+            tapping-term-ms = <185>;
         };
 
         backtick_forwardtick: backtick_forwardtick {
@@ -67,15 +67,43 @@
             #binding-cells = <0>;
             bindings = <&backtick>, <&forwardtick>;
 
-            tapping-term-ms = <170>;
+            tapping-term-ms = <185>;
         };
 
         eszet_capslock: eszet_capslock {
             compatible = "zmk,behavior-tap-dance";
             label = "ESZET_CAPSLOCK";
             #binding-cells = <0>;
-            tapping-term-ms = <170>;
+            tapping-term-ms = <185>;
             bindings = <&kp DE_ESZETT>, <&kp CAPSLOCK>;
+        };
+
+        enter_space_tap_hold: enter_space_tap_hold {
+            compatible = "zmk,behavior-hold-tap";
+            label = "ENTER_SPACE_TAP_HOLD";
+            bindings = <&mo>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <185>;
+            flavor = "balanced";
+        };
+
+        base_space_layer1: base_space_layer1 {
+            compatible = "zmk,behavior-tap-dance";
+            label = "BASE_SPACE_LAYER1";
+            #binding-cells = <0>;
+            bindings = <&enter_space_tap_hold 1 SPACE>, <&to 1>;
+
+            tapping-term-ms = <185>;
+        };
+
+        base_enter_layer2: base_enter_layer2 {
+            compatible = "zmk,behavior-tap-dance";
+            label = "BASE_ENTER_LAYER2";
+            #binding-cells = <0>;
+            bindings = <&enter_space_tap_hold 2 ENTER>, <&to 2>;
+
+            tapping-term-ms = <185>;
         };
     };
 
@@ -92,10 +120,10 @@
             //              | ESC/MEDIA | SPACE/NAV | TAB/FUN | RET/SYM | BSPC/NUM | DEL/ADJ |
 
             bindings = <
-  &kp Q     &kp W           &kp F           &kp P               &kp B        &kp C_VOLUME_UP    &kp PAGE_UP    &kp J        &kp L               &kp U           &kp DE_Y        &eszet_capslock
-  &kp A     &mt LEFT_ALT R  &mt LEFT_GUI S  &mt LEFT_CONTROL T  &kp G        &kp C_VOLUME_DOWN  &kp PAGE_DOWN  &kp M        &mt LEFT_CONTROL N  &mt LEFT_GUI E  &mt LEFT_ALT I  &kp O
-  &kp DE_Z  &kp X           &kp C           &kp D               &kp V                                          &kp K        &kp H               &kp DE_COMMA    &kp DE_DOT      &kp ESCAPE
-                            &kp BACKSPACE   &kp LEFT_SHIFT      &lt 2 ENTER                                    &lt 1 SPACE  &kp LEFT_SHIFT      &kp TAB
+  &kp Q     &kp W           &kp F           &kp P               &kp B               &kp C_VOLUME_UP    &kp PAGE_UP    &kp J               &kp L               &kp U           &kp DE_Y        &eszet_capslock
+  &kp A     &mt LEFT_ALT R  &mt LEFT_GUI S  &mt LEFT_CONTROL T  &kp G               &kp C_VOLUME_DOWN  &kp PAGE_DOWN  &kp M               &mt LEFT_CONTROL N  &mt LEFT_GUI E  &mt LEFT_ALT I  &kp O
+  &kp DE_Z  &kp X           &kp C           &kp D               &kp V                                                 &kp K               &kp H               &kp DE_COMMA    &kp DE_DOT      &kp ESCAPE
+                            &kp BACKSPACE   &kp LEFT_SHIFT      &base_enter_layer2                                    &base_space_layer1  &kp LEFT_SHIFT      &kp TAB
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_VOL_DN C_VOL_UP>;
@@ -114,7 +142,7 @@
   &backtick_forwardtick  &kp DE_PERCENT        &kp DE_HASH                    &kp DE_MINUS               &kp DE_LEFT_BRACE        &rgb_ug RGB_TOG  &studio_unlock  &kp DE_CARET      &kp DE_LESS_THAN     &dollar_euro     &kp DE_GREATER_THAN  &walrus
   &kp DE_AMPERSAND       &mt LEFT_ALT DE_EXCL  &mt LEFT_GUI DE_DOUBLE_QUOTES  &mt LEFT_CONTROL DE_UNDER  &kp DE_LEFT_PARENTHESIS  &none            &bt BT_CLR_ALL  &kp DE_SLASH      &kp LEFT             &kp DOWN         &kp UP               &kp RIGHT
   &kp DE_PIPE            &kp DE_TILDE          &kp DE_AT                      &kp DE_EQUAL               &kp DE_LEFT_BRACKET                                       &kp DE_BACKSLASH  &kp DE_SINGLE_QUOTE  &kp DE_U_UMLAUT  &kp DE_A_UMLAUT      &kp DE_O_UMLAUT
-                                               &kp DE_DOT                     &kp LEFT_SHIFT             &lt 2 SPACE                                               &none             &kp LEFT_SHIFT       &none
+                                               &to 0                          &kp LEFT_SHIFT             &lt 2 SPACE                                               &none             &kp LEFT_SHIFT       &none
             >;
         };
 
@@ -131,7 +159,7 @@
   &kp F12  &kp F11          &kp F10          &kp F9               &kp DE_RIGHT_BRACE        &trans  &trans  &kp DE_ASTERISK  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp DE_PERCENT
   &kp F8   &mt LEFT_ALT F7  &mt LEFT_GUI F6  &mt LEFT_CONTROL F5  &kp DE_RIGHT_PARENTHESIS  &trans  &trans  &kp DE_MINUS     &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp DE_SLASH
   &kp F4   &kp F3           &kp F2           &kp F1               &kp DE_RIGHT_BRACKET                      &kp DE_PLUS      &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp N0
-                            &trans           &kp LEFT_SHIFT       &none                                     &lt 1 SPACE      &kp DE_DOT    &kp DE_COMMA
+                            &to 0            &kp LEFT_SHIFT       &none                                     &lt 1 SPACE      &kp DE_DOT    &kp DE_COMMA
             >;
         };
     };
