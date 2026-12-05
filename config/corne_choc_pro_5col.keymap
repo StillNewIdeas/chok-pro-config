@@ -63,6 +63,34 @@
             bindings = <&kp DE_CARET &kp DE_CARET>;
             label = "CARRET";
         };
+
+        tmux_left: tmux_left {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(T) &kp N>;
+            label = "TMUX_LEFT";
+        };
+
+        tmux_down: tmux_down {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(T) &kp E>;
+            label = "TMUX_DOWN";
+        };
+
+        tmux_up: tmux_up {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(T) &kp I>;
+            label = "TMUX_UP";
+        };
+
+        tmux_right: tmux_right {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LC(T) &kp O>;
+            label = "TMUX_RIGHT";
+        };
     };
 
     behaviors {
@@ -170,19 +198,19 @@
             //                       |     |     |     |         |     |     |     |
 
             bindings = <
-  &kp F12  &kp F11          &kp F10          &kp F9               &kp DE_RIGHT_BRACE        &trans  &trans  &kp DE_ASTERISK  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp DE_PERCENT
-  &kp F8   &mt LEFT_ALT F7  &mt LEFT_GUI F6  &mt LEFT_CONTROL F5  &kp DE_RIGHT_PARENTHESIS  &none   &trans  &kp DE_MINUS     &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp DE_SLASH
-  &kp F4   &kp F3           &kp F2           &kp F1               &kp DE_RIGHT_BRACKET                      &kp DE_PLUS      &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp N0
-                            &to 0            &none                &kp ENTER                                 &lt 1 SPACE      &kp DE_DOT    &kp DE_COMMA
+  &kp F12  &kp F11          &kp F10          &kp F9               &kp DE_RIGHT_BRACE        &trans  &trans  &kp DE_ASTERISK  &kp NUMBER_7  &kp NUMBER_8    &kp NUMBER_9  &kp DE_PERCENT
+  &kp F8   &mt LEFT_ALT F7  &mt LEFT_GUI F6  &mt LEFT_CONTROL F5  &kp DE_RIGHT_PARENTHESIS  &none   &trans  &kp DE_MINUS     &kp NUMBER_4  &kp NUMBER_5    &kp NUMBER_6  &kp DE_SLASH
+  &kp F4   &kp F3           &kp F2           &kp F1               &kp DE_RIGHT_BRACKET                      &kp DE_PLUS      &kp NUMBER_1  &kp NUMBER_2    &kp NUMBER_3  &kp N0
+                            &to 0            &none                &kp ENTER                                 &lt 1 SPACE      &kp DE_DOT    &lt 3 DE_COMMA
             >;
         };
 
-        layer_3 {
+        keybindings {
             bindings = <
-  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-  &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans
-                  &trans  &trans  &trans                  &trans  &trans  &trans
+  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans      &trans      &trans    &trans
+  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &tmux_left  &tmux_down  &tmux_up  &tmux_right
+  &trans  &trans  &trans  &trans  &trans                  &trans  &trans      &trans      &trans    &trans
+                  &trans  &trans  &trans                  &trans  &trans      &trans
             >;
         };
     };
