@@ -56,6 +56,13 @@
             bindings = <&kp LS(DE_DOT) &kp LS(DE_DOT)>;
             label = "DOUBLE_COLON";
         };
+
+        carret: carret {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DE_CARET &kp DE_CARET>;
+            label = "CARRET";
+        };
     };
 
     behaviors {
@@ -146,7 +153,7 @@
             //                       |     |     |     |             |     |     |     |
 
             bindings = <
-  &backword_forwardtick  &kp DE_PERCENT        &kp DE_HASH                    &double_colon              &kp DE_LEFT_BRACE        &rgb_ug RGB_TOG  &bt BT_CLR  &kp DE_CARET      &kp DE_LESS_THAN     &dollar_euro     &kp DE_GREATER_THAN  &walrus
+  &backword_forwardtick  &kp DE_PERCENT        &kp DE_HASH                    &double_colon              &kp DE_LEFT_BRACE        &rgb_ug RGB_TOG  &bt BT_CLR  &carret           &kp DE_LESS_THAN     &dollar_euro     &kp DE_GREATER_THAN  &walrus
   &kp DE_AMPERSAND       &mt LEFT_ALT DE_EXCL  &mt LEFT_GUI DE_DOUBLE_QUOTES  &mt LEFT_CONTROL DE_UNDER  &kp DE_LEFT_PARENTHESIS  &studio_unlock   &none       &kp DE_SLASH      &kp LEFT             &kp DOWN         &kp UP               &kp RIGHT
   &kp DE_PIPE            &kp DE_TILDE          &kp DE_AT                      &kp DE_EQUAL               &kp DE_LEFT_BRACKET                                   &kp DE_BACKSLASH  &kp DE_SINGLE_QUOTE  &kp DE_U_UMLAUT  &kp DE_A_UMLAUT      &kp DE_O_UMLAUT
                                                &to 0                          &kp LEFT_SHIFT             &lt 2 RET                                             &kp SPACE         &none                &none
@@ -167,6 +174,15 @@
   &kp F8   &mt LEFT_ALT F7  &mt LEFT_GUI F6  &mt LEFT_CONTROL F5  &kp DE_RIGHT_PARENTHESIS  &none   &trans  &kp DE_MINUS     &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp DE_SLASH
   &kp F4   &kp F3           &kp F2           &kp F1               &kp DE_RIGHT_BRACKET                      &kp DE_PLUS      &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp N0
                             &to 0            &none                &kp ENTER                                 &lt 1 SPACE      &kp DE_DOT    &kp DE_COMMA
+            >;
+        };
+
+        layer_3 {
+            bindings = <
+  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+  &trans  &trans  &trans  &trans  &trans                  &trans  &trans  &trans  &trans  &trans
+                  &trans  &trans  &trans                  &trans  &trans  &trans
             >;
         };
     };
