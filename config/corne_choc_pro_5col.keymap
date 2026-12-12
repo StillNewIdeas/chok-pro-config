@@ -20,8 +20,8 @@
 
 &mt {
     flavor = "tap-preferred";
-    tapping-term-ms = <280>;
-    quick-tap-ms = <150>;
+    tapping-term-ms = <250>;
+    quick-tap-ms = <130>;
     require-prior-idle-ms = <150>;
 };
 
