@@ -147,6 +147,18 @@
 
             tapping-term-ms = <185>;
         };
+
+        lt_lower_layer: lt_lower_layer {
+            compatible = "zmk,behavior-hold-tap";
+            label = "LT_LOWER_LAYER";
+            bindings = <&mo>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <280>;
+            quick-tap-ms = <150>;
+            require-prior-idle-ms = <150>;
+            flavor = "tap-preferred";
+        };
     };
 
     keymap {
@@ -198,10 +210,10 @@
             //                       |     |     |     |         |     |     |     |
 
             bindings = <
-  &kp F12  &kp F11          &kp F10          &kp F9               &kp DE_RIGHT_BRACE        &trans  &trans  &kp DE_ASTERISK  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp DE_PERCENT
-  &kp F8   &mt LEFT_ALT F7  &mt LEFT_GUI F6  &mt LEFT_CONTROL F5  &kp DE_RIGHT_PARENTHESIS  &to 0   &trans  &kp DE_MINUS     &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp DE_SLASH
-  &kp F4   &kp F3           &kp F2           &kp F1               &kp DE_RIGHT_BRACKET                      &kp DE_PLUS      &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp N0
-                            &to 0            &none                &none                                     &lt 1 SPACE      &lt 3 DE_DOT  &kp DE_COMMA
+  &kp F12  &kp F11          &kp F10          &kp F9               &kp DE_RIGHT_BRACE        &trans  &trans  &kp DE_ASTERISK          &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp DE_PERCENT
+  &kp F8   &mt LEFT_ALT F7  &mt LEFT_GUI F6  &mt LEFT_CONTROL F5  &kp DE_RIGHT_PARENTHESIS  &to 0   &trans  &kp DE_MINUS             &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp DE_SLASH
+  &kp F4   &kp F3           &kp F2           &kp F1               &kp DE_RIGHT_BRACKET                      &kp DE_PLUS              &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp N0
+                            &to 0            &none                &none                                     &lt_lower_layer 1 SPACE  &lt 3 DE_DOT  &kp DE_COMMA
             >;
         };
 
