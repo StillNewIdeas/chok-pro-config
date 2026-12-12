@@ -151,7 +151,7 @@
         lt_lower_layer: lt_lower_layer {
             compatible = "zmk,behavior-hold-tap";
             label = "LT_LOWER_LAYER";
-            bindings = <&mo>, <&kp>;
+            bindings = <&to>, <&kp>;
 
             #binding-cells = <2>;
             tapping-term-ms = <280>;
