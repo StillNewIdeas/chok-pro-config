@@ -159,6 +159,15 @@
             require-prior-idle-ms = <150>;
             flavor = "tap-preferred";
         };
+
+        delete_backward: delete_backward {
+            compatible = "zmk,behavior-tap-dance";
+            label = "DELETE_BACKWARD";
+            #binding-cells = <0>;
+            bindings = <&kp BACKSPACE>, <&kp DELETE>;
+
+            tapping-term-ms = <185>;
+        };
     };
 
     keymap {
@@ -174,10 +183,10 @@
             //              | ESC/MEDIA | SPACE/NAV | TAB/FUN | RET/SYM | BSPC/NUM | DEL/ADJ |
 
             bindings = <
-  &kp Q     &kp W           &kp F           &kp P               &kp B        &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp J        &kp L               &kp U           &kp DE_Y        &eszet_capslock
-  &kp A     &mt LEFT_ALT R  &mt LEFT_GUI S  &mt LEFT_CONTROL T  &kp G        &none              &none            &kp M        &mt LEFT_CONTROL N  &mt LEFT_GUI E  &mt LEFT_ALT I  &kp O
-  &kp DE_Z  &kp X           &kp C           &kp D               &kp V                                            &kp K        &kp H               &kp DE_COMMA    &kp DE_DOT      &kp ESCAPE
-                            &kp BACKSPACE   &kp LEFT_SHIFT      &lt 2 ENTER                                      &lt 1 SPACE  &kp LEFT_SHIFT      &kp TAB
+  &kp Q     &kp W           &kp F             &kp P               &kp B        &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp J        &kp L                    &kp U           &kp DE_Y        &eszet_capslock
+  &kp A     &mt LEFT_ALT R  &mt LEFT_GUI S    &mt LEFT_CONTROL T  &kp G        &none              &none            &kp M        &mt LEFT_CONTROL N       &mt LEFT_GUI E  &mt LEFT_ALT I  &kp O
+  &kp DE_Z  &kp X           &kp C             &kp D               &kp V                                            &kp K        &kp H                    &kp DE_COMMA    &kp DE_DOT      &kp ESCAPE
+                            &delete_backward  &kp LEFT_SHIFT      &lt 2 ENTER                                      &lt 1 SPACE  &mt LEFT_SHIFT LEFT_GUI  &kp TAB
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_VOL_DN C_VOL_UP>;
@@ -193,10 +202,10 @@
             //                       |     |     |     |             |     |     |     |
 
             bindings = <
-  &backword_forwardtick  &kp DE_PERCENT        &kp DE_HASH                    &double_colon              &kp DE_LEFT_BRACE        &rgb_ug RGB_TOG  &bt BT_CLR  &walrus           &kp DE_LESS_THAN     &dollar_euro     &kp DE_GREATER_THAN  &carret
-  &kp DE_AMPERSAND       &mt LEFT_ALT DE_EXCL  &mt LEFT_GUI DE_DOUBLE_QUOTES  &mt LEFT_CONTROL DE_UNDER  &kp DE_LEFT_PARENTHESIS  &studio_unlock   &none       &kp DE_MINUS      &kp LEFT             &kp DOWN         &kp UP               &kp RIGHT
-  &kp DE_PIPE            &kp DE_TILDE          &kp DE_AT                      &kp DE_EQUAL               &kp DE_LEFT_BRACKET                                   &kp DE_BACKSLASH  &kp DE_SINGLE_QUOTE  &kp DE_U_UMLAUT  &kp DE_A_UMLAUT      &kp DE_O_UMLAUT
-                                               &kp DELETE                     &kp LEFT_SHIFT             &lt 2 RET                                             &none             &none                &none
+  &backword_forwardtick  &kp DE_PERCENT        &kp DE_HASH                    &double_colon              &kp DE_LEFT_BRACE        &rgb_ug RGB_TOG  &bt BT_CLR   &walrus           &kp DE_LESS_THAN     &dollar_euro     &kp DE_GREATER_THAN  &carret
+  &kp DE_AMPERSAND       &mt LEFT_ALT DE_EXCL  &mt LEFT_GUI DE_DOUBLE_QUOTES  &mt LEFT_CONTROL DE_UNDER  &kp DE_LEFT_PARENTHESIS  &kp PAGE_DOWN    &kp PAGE_UP  &kp DE_MINUS      &kp LEFT             &kp DOWN         &kp UP               &kp RIGHT
+  &kp DE_PIPE            &kp DE_TILDE          &kp DE_AT                      &kp DE_EQUAL               &kp DE_LEFT_BRACKET                                    &kp DE_BACKSLASH  &kp DE_SINGLE_QUOTE  &kp DE_U_UMLAUT  &kp DE_A_UMLAUT      &kp DE_O_UMLAUT
+                                               &none                          &kp LEFT_SHIFT             &lt 2 RET                                              &none             &none                &none
             >;
         };
 
